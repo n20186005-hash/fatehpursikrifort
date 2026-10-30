@@ -77,7 +77,7 @@ for (const lang of ["hi", "en"])
     const en = "/en" + suffix;
     const [title, description] = copy[lang][key];
     let metadata = `<meta name="description" content="${escape(description)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${origin + route}"><meta property="og:image" content="${origin}/social.jpg"><meta property="og:image:alt" content="Buland Darwaza, photographed by Rajatkantib in 2014; CC BY-SA 4.0"><meta name="twitter:card" content="summary_large_image">`;
-    if (key === "error")
+    if (key === "error" || key === "privacy" || key === "terms" || key === "cookies")
       metadata += '<meta name="robots" content="noindex, follow">';
     else
       metadata += `<link rel="canonical" href="${origin + route}"><link rel="alternate" hreflang="hi" href="${origin + hi}"><link rel="alternate" hreflang="en" href="${origin + en}"><link rel="alternate" hreflang="x-default" href="${origin + hi}">`;
@@ -100,7 +100,8 @@ for (const lang of ["hi", "en"])
       recursive: true,
     });
     await writeFile(destination, html);
-    if (key !== "error") routes.push(route);
+    const noindex = key === "error" || key === "privacy" || key === "terms" || key === "cookies";
+    if (!noindex) routes.push(route);
   }
 // Topic pages: 43 slugs × {hi, en}
 const topicMetas = topicMetaList();
