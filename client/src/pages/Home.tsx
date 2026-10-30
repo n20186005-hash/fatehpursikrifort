@@ -10,6 +10,8 @@ import courtyardImage from "@assets/generated/courtyard-kamyaawasthi.webp";
 
 import { BrandMark } from "@/components/BrandMark";
 import { WeatherPanel } from "@/components/WeatherPanel";
+import { DirectAnswer } from "@/components/DirectAnswer";
+import { TopicCluster } from "@/components/TopicCluster";
 import {
   ChevronDown,
   CircleAlert,
@@ -952,6 +954,8 @@ export default function Home({ language }: { language: Language }) {
           </div>
         </section>
 
+        <DirectAnswer language={language} />
+
         <section id="story" className="story-section section-padding">
           <div className="content-rail">
             <SectionMark
@@ -1289,6 +1293,8 @@ export default function Home({ language }: { language: Language }) {
             ))}
           </div>
         </section>
+
+        <TopicCluster language={language} />
 
         <section id="faq" className="faq-section section-padding">
           <div className="section-heading">

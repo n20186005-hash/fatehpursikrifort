@@ -1,5 +1,5 @@
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
-import { render } from "../dist/render/entry-server.js";
+import { render, topicMetaList } from "../dist/render/entry-server.js";
 const origin = "https://fatehpursikrifort.com";
 const template = await readFile("dist/public/index.html", "utf8");
 const copy = {
@@ -53,6 +53,17 @@ const escape = text =>
     .replaceAll("&", "&amp;")
     .replaceAll('"', "&quot;")
     .replaceAll("<", "&lt;");
+// Replace whatever sits inside <div id="root">…</div> (robust to nested tags and to a
+// template that was itself already rendered on a previous run).
+const injectRoot = (tpl, content) => {
+  const marker = '<div id="root">';
+  const open = tpl.indexOf(marker);
+  if (open === -1) return tpl;
+  const close = tpl.lastIndexOf("</div>");
+  const before = tpl.slice(0, open + marker.length);
+  const after = tpl.slice(close);
+  return before + content + after;
+};
 const routes = [];
 for (const lang of ["hi", "en"])
   for (const key of ["home", "privacy", "terms", "cookies", "error"]) {
@@ -70,16 +81,15 @@ for (const lang of ["hi", "en"])
       metadata += '<meta name="robots" content="noindex, follow">';
     else
       metadata += `<link rel="canonical" href="${origin + route}"><link rel="alternate" hreflang="hi" href="${origin + hi}"><link rel="alternate" hreflang="en" href="${origin + en}"><link rel="alternate" hreflang="x-default" href="${origin + hi}">`;
-    const html = template
-      .replace('<html lang="hi">', `<html lang="${lang}">`)
-      .replace(
-        /<title>.*?<\/title>/,
-        `<title>${escape(title)}</title>${metadata}`
-      )
-      .replace(
-        '<div id="root"></div>',
-        `<div id="root">${render(route)}</div>`
-      );
+    const html = injectRoot(
+      template
+        .replace('<html lang="hi">', `<html lang="${lang}">`)
+        .replace(
+          /<title>.*?<\/title>/,
+          `<title>${escape(title)}</title>${metadata}`
+        ),
+      render(route)
+    );
     const destination =
       key === "error"
         ? `dist/public${prefix}/404.html`
@@ -92,6 +102,47 @@ for (const lang of ["hi", "en"])
     await writeFile(destination, html);
     if (key !== "error") routes.push(route);
   }
+// Topic pages: 43 slugs × {hi, en}
+const topicMetas = topicMetaList();
+for (const meta of topicMetas) {
+  for (const lang of ["hi", "en"]) {
+    const prefix = lang === "en" ? "/en" : "";
+    const route = prefix + "/" + meta.slug;
+    const title = lang === "hi" ? meta.hi.title : meta.en.title;
+    const description = lang === "hi" ? meta.hi.description : meta.en.description;
+    const canonical = origin + route;
+    const hiHref = origin + "/" + meta.slug;
+    const enHref = origin + "/en/" + meta.slug;
+    const topicMeta =
+      `<meta name="description" content="${escape(description)}">` +
+      `<meta property="og:title" content="${escape(title)}">` +
+      `<meta property="og:description" content="${escape(description)}">` +
+      `<meta property="og:type" content="website">` +
+      `<meta property="og:url" content="${canonical}">` +
+      `<meta property="og:image" content="${origin}/social.jpg">` +
+      `<meta property="og:image:alt" content="Buland Darwaza, photographed by Rajatkantib in 2014; CC BY-SA 4.0">` +
+      `<meta name="twitter:card" content="summary_large_image">` +
+      `<link rel="canonical" href="${canonical}">` +
+      `<link rel="alternate" hreflang="hi" href="${hiHref}">` +
+      `<link rel="alternate" hreflang="en" href="${enHref}">` +
+      `<link rel="alternate" hreflang="x-default" href="${hiHref}">`;
+    const html = injectRoot(
+      template
+        .replace('<html lang="hi">', `<html lang="${lang}">`)
+        .replace(
+          /<title>.*?<\/title>/,
+          `<title>${escape(title)}</title>${topicMeta}`
+        ),
+      render(route)
+    );
+    const destination = `dist/public${route === "/" ? "" : route}/index.html`;
+    await mkdir(destination.slice(0, destination.lastIndexOf("/")), {
+      recursive: true,
+    });
+    await writeFile(destination, html);
+    routes.push(route);
+  }
+}
 await writeFile(
   "dist/public/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${origin}${route}</loc></url>`).join("")}</urlset>`

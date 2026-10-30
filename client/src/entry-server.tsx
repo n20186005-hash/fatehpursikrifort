@@ -3,3 +3,4 @@ import App from "./App";
 export function render(path: string) {
   return renderToString(<App path={path} />);
 }
+export { topicMetaList, topicSlugs } from "./lib/topics";
