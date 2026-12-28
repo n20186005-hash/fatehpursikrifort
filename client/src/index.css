@@ -84,6 +84,7 @@ blockquote { margin: 0 0 3.5rem; max-width: 730px; padding: 1.25rem 0 1.25rem 1.
 .weather-section { background: #fffaf0; }
 .weather-panel { max-width: 1080px; margin: 2.6rem auto 0; }
 .weather-current { display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap; padding: 1.5rem 1.7rem; background: #f4ebd8; border: 1px solid var(--border); }
+.weather-official-link { display: inline-flex; align-items: center; gap: .5rem; color: var(--wayfinding); font-weight: 700; }
 .weather-current-icon { color: #b74e32; flex: 0 0 auto; }
 .weather-current-main { min-width: 140px; }
 .weather-temp { margin: 0; font-family: var(--font-display); font-size: 3.1rem; font-weight: 600; line-height: 1; }

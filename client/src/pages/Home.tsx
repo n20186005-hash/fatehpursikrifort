@@ -205,29 +205,10 @@ const translations = {
     backTop: "ऊपर जाएँ",
     // Weather
     weatherKicker: "06 — मौसम",
-    weatherTitle: "फ़तेहपुर सीकरी में आज और आने वाला सप्ताह",
+    weatherTitle: "फ़तेहपुर सीकरी की यात्रा के लिए मौसम",
     weatherIntro:
-      "Open-Meteo के मॉडल से स्थिति और सात दिन का पूर्वानुमान, पृष्ठ खोलने पर जाँचा जाता है। स्मारक पर हालात अलग हो सकते हैं; यात्रा से पहले आधिकारिक चेतावनी देखें।",
-    wNow: "अभी",
-    wForecast: "आने वाले 7 दिन",
-    wFeels: "ऐसा लगता है",
-    wHumidity: "आर्द्रता",
-    wWind: "हवा",
-    wRain: "बारिश",
-    wUv: "यूवी",
-    wUpdated: "अपडेट",
-    wLoading: "वर्तमान स्थिति लोड हो रही है…",
-    wError:
-      "लाइव मौसम अस्थायी रूप से उपलब्ध नहीं है। स्थानीय मौसम जल्दी बदलता है—निकलने से पहले मौसम ऐप देखें।",
-    wUmbrella:
-      "आज बारिश का बचाव साथ रखें; छिटपट बारिश या अधिक बारिश की संभावना है।",
-    wHeat: "गर्मी काफ़ी है—दोपहर में छाया में आराम करें और बार-बार पानी पिएँ।",
-    wUvWarn: "यूवी बहुत अधिक है—सूर्य सुरक्षा और टोपी का उपयोग करें।",
-    advTitle: "आज की यात्रा कैसे करें",
-    advOutfit: "पहनावा",
-    advActivity: "क्या करें",
-    advItems: "साथ रखें",
-    advRisk: "सुरक्षा सूचना",
+      "निकलने से पहले भारतीय मौसम विज्ञान विभाग से आगरा का पूर्वानुमान और चेतावनियाँ देखें। स्मारक परिसर में मौसम अलग हो सकता है।",
+    weatherLink: "आगरा का आधिकारिक मौसम पूर्वानुमान और चेतावनियाँ",
     // Seasons & climate
     seasonsKicker: "07 — ऋतुएँ",
     seasonsTitle: "कब जाएँ: एक ऋतु-रणनीति",
@@ -543,29 +524,10 @@ const translations = {
     backTop: "Back to top",
     // Weather
     weatherKicker: "06 — Weather",
-    weatherTitle: "Today and the week ahead at Fatehpur Sikri",
+    weatherTitle: "Weather for a visit to Fatehpur Sikri",
     weatherIntro:
-      "Open-Meteo modelled conditions and a seven-day forecast, checked when you open the page. Conditions at the monument may differ; consult official warnings before travel.",
-    wNow: "Now",
-    wForecast: "Next 7 days",
-    wFeels: "Feels like",
-    wHumidity: "Humidity",
-    wWind: "Wind",
-    wRain: "Rain",
-    wUv: "UV",
-    wUpdated: "Updated",
-    wLoading: "Loading current conditions…",
-    wError:
-      "Live weather is briefly unavailable. Local conditions shift quickly—check a weather app before you leave.",
-    wUmbrella:
-      "Carry rain protection today; showers or a high rain chance are expected.",
-    wHeat: "Heat is significant—rest in shade at midday and drink water often.",
-    wUvWarn: "UV is very high—use sun protection and a hat.",
-    advTitle: "How to plan your visit today",
-    advOutfit: "What to wear",
-    advActivity: "Things to do",
-    advItems: "Bring with you",
-    advRisk: "Safety notice",
+      "Before setting out, check the India Meteorological Department’s forecast and warnings for Agra. Conditions at the fort may differ.",
+    weatherLink: "Official Agra forecast and warnings",
     // Seasons & climate
     seasonsKicker: "07 — Seasons",
     seasonsTitle: "When to go: a seasonal strategy",
@@ -1175,29 +1137,7 @@ export default function Home({ language }: { language: Language }) {
             <h2>{t.weatherTitle}</h2>
             <p>{t.weatherIntro}</p>
           </div>
-          <WeatherPanel
-            lang={language}
-            labels={{
-              now: t.wNow,
-              forecast: t.wForecast,
-              feels: t.wFeels,
-              humidity: t.wHumidity,
-              wind: t.wWind,
-              rain: t.wRain,
-              uv: t.wUv,
-              updated: t.wUpdated,
-              loading: t.wLoading,
-              error: t.wError,
-              umbrella: t.wUmbrella,
-              heat: t.wHeat,
-              uvWarn: t.wUvWarn,
-              advTitle: t.advTitle,
-              advOutfit: t.advOutfit,
-              advActivity: t.advActivity,
-              advItems: t.advItems,
-              advRisk: t.advRisk,
-            }}
-          />
+          <WeatherPanel linkLabel={t.weatherLink} />
         </section>
 
         <section id="seasons" className="seasons-section section-padding">

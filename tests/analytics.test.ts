@@ -101,9 +101,11 @@ test("runtime denial and loaded-library regrant do not duplicate the loader or c
     session = storage();
   const scripts: any[] = [];
   const listeners = new Map();
+  const location = { origin: "https://example.workers.dev" };
   Object.defineProperty(globalThis, "window", {
     configurable: true,
     value: {
+      location,
       localStorage: local,
       sessionStorage: session,
       dataLayer: [],
@@ -121,6 +123,11 @@ test("runtime denial and loaded-library regrant do not duplicate the loader or c
   });
   const analytics = await import("../client/src/lib/analytics");
   const cleanup = analytics.initializeAnalytics();
+  assert.equal(analytics.saveAnalytics(true).granted, true);
+  assert.equal(scripts.length, 0);
+  assert.ok(!window.dataLayer!.some(entry => entry[0] === "config"));
+  analytics.saveAnalytics(false);
+  location.origin = "https://fatehpursikrifort.com";
   assert.equal(scripts.length, 0);
   assert.equal(analytics.saveAnalytics(true).granted, true);
   assert.equal(scripts.length, 1);

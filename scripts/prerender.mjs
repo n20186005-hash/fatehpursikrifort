@@ -32,7 +32,7 @@ const copy = {
     ],
     privacy: [
       "Privacy policy | Fatehpur Sikri Guide",
-      "How this independent Fatehpur Sikri guide uses browser storage, optional Google Analytics, embedded maps, fonts and server weather requests.",
+      "How this independent Fatehpur Sikri guide uses browser storage, optional Google Analytics, embedded maps, fonts and external links.",
     ],
     terms: [
       "Terms of use | Fatehpur Sikri Guide",

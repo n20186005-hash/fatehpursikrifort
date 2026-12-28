@@ -30,7 +30,7 @@ const legalCopy = {
         ],
         [
           "तृतीय-पक्ष सेवाएँ",
-          "पृष्ठ लोड होने पर Google Maps और Google Fonts, Google से जुड़ते हैं। मौसम डेटा इस साइट के सर्वर के माध्यम से Open-Meteo से आता है। वैकल्पिक Google Analytics केवल सत्यापित अनुमति के बाद लोड होता है; यह सेटिंग अन्य संसाधनों या होस्टिंग अनुरोध लॉग को नियंत्रित नहीं करती। सेवाओं की अपनी नीतियाँ हैं।",
+          "पृष्ठ लोड होने पर Google Maps और Google Fonts, Google से जुड़ते हैं। मौसम का लिंक खोलने पर आप भारतीय मौसम विज्ञान विभाग की वेबसाइट पर जाते हैं। वैकल्पिक Google Analytics केवल सत्यापित अनुमति के बाद लोड होता है; यह सेटिंग अन्य संसाधनों या होस्टिंग अनुरोध लॉग को नियंत्रित नहीं करती। सेवाओं की अपनी नीतियाँ हैं।",
         ],
         [
           "आपके अधिकार",
@@ -97,7 +97,7 @@ const legalCopy = {
         ],
         [
           "Third-party services",
-          "Google Maps embeds and Google Fonts connect to Google when pages load. The weather endpoint requests Open-Meteo through this site’s server. Optional Google Analytics loads only after a confirmed grant; the setting controls Google Analytics, not these other resources or hosting request logs. These providers apply their own policies.",
+          "Google Maps embeds and Google Fonts connect to Google when pages load. Opening the weather link takes you to the India Meteorological Department website. Optional Google Analytics loads only after a confirmed grant; the setting controls Google Analytics, not these other resources or hosting request logs. These providers apply their own policies.",
         ],
         [
           "Your rights",

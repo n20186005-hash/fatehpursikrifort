@@ -1,22 +1,40 @@
 import { onRequest } from "./functions/weather";
+import { SITE_ORIGIN } from "./shared/const";
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
-interface Context {
-  waitUntil(promise: Promise<unknown>): void;
+function contentSecurityPolicy(production: boolean): string {
+  return [
+    "default-src 'self'",
+    production
+      ? "script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com"
+      : "script-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    production
+      ? "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com"
+      : "img-src 'self' data:",
+    production
+      ? "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com"
+      : "connect-src 'none'",
+    "frame-src https://www.google.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
 }
-const CSP =
-  "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
 
 function withSecurity(response: Response, request: Request): Response {
   const headers = new Headers(response.headers);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  const production = new URL(request.url).origin === SITE_ORIGIN;
   if (headers.get("Content-Type")?.includes("text/html")) {
     headers.set("Cache-Control", "no-cache");
-    headers.set("Content-Security-Policy", CSP);
+    headers.set("Content-Security-Policy", contentSecurityPolicy(production));
   }
-  if (response.status === 404) headers.set("X-Robots-Tag", "noindex");
+  if (!production || response.status === 404)
+    headers.set("X-Robots-Tag", "noindex");
   return new Response(
     request.method === "HEAD" ? null : response.body,
     { status: response.status, headers }
@@ -24,7 +42,7 @@ function withSecurity(response: Response, request: Request): Response {
 }
 
 export default {
-  async fetch(request: Request, env: Env, ctx: Context): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (
       url.protocol === "http:" &&
@@ -39,7 +57,7 @@ export default {
         headers: { Allow: "GET, HEAD" },
       });
     if (url.pathname === "/weather")
-      return onRequest({ request, waitUntil: ctx.waitUntil.bind(ctx) });
+      return withSecurity(onRequest({ request }), request);
 
     // Canonical redirects for bare index files and the /en prefix.
     if (url.pathname === "/index.html") {

@@ -1,10 +1,10 @@
 # Fatehpur Sikri visitor guide
 
-React/Vite visitor guide with Hindi at `/` and English at `/en/`. Both languages include privacy, terms and cookie-settings pages. The build prerenders the same React components used for hydration, then Cloudflare Workers serves those HTML files and the native weather endpoint.
+React/Vite visitor guide with Hindi at `/` and English at `/en/`. Both languages include privacy, terms and cookie-settings pages. The build prerenders the same React components used for hydration, then Cloudflare Workers serves those HTML files and a 410 response for the retired weather endpoint.
 
 Use `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test` and `pnpm build`. Preview the built Worker with `pnpm preview`; `pnpm dev` is a component development server and does not provide the production routes.
 
-The Worker uses the `ASSETS` binding for built files and adapts the existing Open-Meteo Pages handler at `/weather`. Google Analytics remains optional and loads only after a verified choice. Language follows the URL.
+The Worker uses the `ASSETS` binding for built files. The weather section links to the India Meteorological Department forecast for Agra. Google Analytics remains optional and loads on the canonical origin after a verified choice. Language follows the URL.
 
 ## Photographs
 

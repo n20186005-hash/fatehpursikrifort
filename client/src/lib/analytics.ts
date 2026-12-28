@@ -1,3 +1,5 @@
+import { SITE_ORIGIN } from "../../../shared/const";
+
 const KEY = "fs-cookie-analytics";
 const VETO = "fs-analytics-veto";
 const ID = "G-HXM22WWPKP";
@@ -81,6 +83,7 @@ function gtag(...args: unknown[]) {
 }
 let configured = false;
 function apply(granted: boolean) {
+  granted = granted && window.location.origin === SITE_ORIGIN;
   (window as unknown as Record<string, unknown>)[`ga-disable-${ID}`] = !granted;
   gtag("consent", "update", {
     analytics_storage: granted ? "granted" : "denied",
