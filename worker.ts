@@ -88,7 +88,7 @@ export default {
           ? pathname.slice(0, -1)
           : pathname;
     const assetPath =
-      clean === "/" || clean === "/en"
+      clean === "/" || clean === "/en" || pathname === "/en/"
         ? clean === "/" ? "/index.html" : "/en/index.html"
         : clean + "/index.html";
     const assetUrl = new URL(url);
