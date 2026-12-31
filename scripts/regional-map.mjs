@@ -76,10 +76,12 @@ export function regionalMap(lang, origin) {
   const sikri = t("Sikri","सीकरी");
   const dots = [
     [230,67,t("Sikandra","सिकंदरा")],[114,147,t("Bharatpur","भरतपुर")],
-    [284,104,t("Agra","आगरा")],[195,133,sikri],[40,206,t("Abhaneri","आभानेरी")]
+    [284,104,t("Agra","आगरा")],[195,133,sikri],[46,204,t("Abhaneri","आभानेरी")]
   ];
   return {route,html:`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="google-adsense-account" content="ca-pub-9279583389810634" />
+    <template data-adsense-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9279583389810634"></template>
 <title>${title}</title><meta name="description" content="${desc}">
 <link rel="canonical" href="${origin+route}">
 ${["hi","en","x-default"].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin}${l==="en"?"/en":""}/${slug}">`).join("")}
@@ -107,10 +109,10 @@ details{padding:.8rem 0;border-bottom:1px solid #cbb49b}
 <rect width="330" height="246" rx="16" fill="#f1e2c9"/>
 <path d="M277 0Q265 45 301 72T309 153" stroke="#98bec7" fill="none" stroke-width="6"/>
 <path d="M29 52V19l-6 12m6-12 6 12" stroke="#50331d" fill="none" stroke-width="2"/>
-<g font-size="15" text-anchor="middle" font-weight="650" fill="#352316"><text x="30" y="71">${t("N","उत्तर")}</text>
-${dots.map(([x,y,label],i)=>`<path d="M195 133 ${["Q191 98 230 67","Q154 127 114 147","Q244 127 284 104","m-14 0a14 14 0 1 0 28 0a14 14 0 1 0 -28 0","Q130 155 40 206"][i]}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="5 3"/>`).join("")}
+<g font-size="16.5" text-anchor="middle" font-weight="650" fill="#352316"><text x="30" y="71">${t("N","उत्तर")}</text>
+${dots.map(([x,y,label],i)=>`<path d="M195 133 ${["Q191 98 230 67","Q154 127 114 147","Q244 127 284 104","m-14 0a14 14 0 1 0 28 0a14 14 0 1 0 -28 0","Q130 155 46 204"][i]}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="5 3"/>`).join("")}
 ${dots.map(([x,y,label],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="${colors[i]}"/><text x="${x}" y="${y+5}" fill="white">${i+1}</text><text x="${x}" y="${y+[ -18,-18,-18,34,29][i]}">${label}</text>`).join("")}</g></svg>
-<figcaption>${t("Direction sketch, not to scale. Choose a number for stops in travel order.","दिशा का खाका है, पैमाने पर नहीं। क्रम से पड़ाव देखने के लिए अंक चुनें।")}</figcaption></figure>
+<figcaption>${t("Direction sketch, not to scale. Use the numbered links in the list below the map to see each route. The drawing itself is not clickable.","दिशा का खाका है, पैमाने पर नहीं। हर रास्ते के पड़ाव देखने के लिए नीचे की सूची में नंबर वाले लिंक पर क्लिक करें। नक्शे पर क्लिक नहीं कर सकते।")}</figcaption></figure>
 <nav aria-label="${t("Routes","रास्ते")}">${trips.map((r,i)=>`<a style="--ink:${colors[i]}" href="#trip${i+1}"><b>${i+1}</b>${r.name}</a>`).join("")}</nav></div>
 <p>${t("Times are planning allowances from Sikri, including breaks. Check traffic and same-day admission before setting out. Stop names open guides or official visitor information.","समय सीकरी से निकलने और बीच में आराम का अनुमान है। निकलने से पहले यातायात और उसी दिन की प्रवेश व्यवस्था जाँचें। पड़ाव के नाम पर गाइड या सरकारी जानकारी मिलेगी।")}</p>
 ${trips.map((r,i)=>`<article id="trip${i+1}" tabindex="-1" style="--ink:${colors[i]}"><h2>${i+1} · ${r.name}</h2><p>${r.plan}</p><ol>${r.stops.map(([url,name,body])=>`<li><a href="${url}">${name}</a><p>${body}</p></li>`).join("")}</ol><aside>${r.tip}</aside><a href="#map">↑ ${t("Map","नक्शा")}</a></article>`).join("")}
