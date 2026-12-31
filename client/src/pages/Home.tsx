@@ -929,6 +929,13 @@ export default function Home({ language }: { language: Language }) {
               <h2>{t.introTitle}</h2>
               <div>
                 <p>{t.introBody}</p>
+                <p>
+                  <a href={language === "hi" ? "/sikri-region-map" : "/en/sikri-region-map"}>
+                    {language === "hi"
+                      ? "सीकरी से कहाँ जाएँ? नक्शे पर पाँच रास्ते देखें"
+                      : "Where next from Sikri? Explore five routes on the map"}
+                  </a>
+                </p>
                 <a
                   href="https://whc.unesco.org/en/list/255/"
                   target="_blank"

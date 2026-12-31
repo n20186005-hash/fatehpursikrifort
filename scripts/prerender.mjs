@@ -1,3 +1,4 @@
+import { regionalMap } from "./regional-map.mjs";
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { render, topicMetaList } from "../dist/render/entry-server.js";
 const origin = "https://fatehpursikrifort.com";
@@ -143,6 +144,13 @@ for (const meta of topicMetas) {
     await writeFile(destination, html);
     routes.push(route);
   }
+}
+for (const lang of ["hi", "en"]) {
+  const { route, html } = regionalMap(lang, origin);
+  if (routes.includes(route)) throw new Error("Duplicate route " + route);
+  routes.push(route);
+  await mkdir("dist/public" + route, { recursive: true });
+  await writeFile("dist/public" + route + "/index.html", html);
 }
 await writeFile(
   "dist/public/sitemap.xml",
